@@ -1,5 +1,5 @@
-from sqlmodel import create_engine, Session
-from contextlib import contextmanager
+from sqlmodel import Session, create_engine
+
 from config import DATABASE_URL
 
 # 创建数据库引擎

@@ -1,5 +1,6 @@
 import os
 from urllib.parse import quote_plus
+
 from dotenv import load_dotenv
 
 # 加载环境变量
@@ -39,8 +40,3 @@ BILIBILI_HEADERS = {
     "Accept-Language": "zh-CN,zh;q=0.9",
     "Referer": "https://www.bilibili.com/",
 }
-
-# 应用配置
-APP_TITLE = "Bilibili Progress Management API"
-APP_VERSION = "1.0.0"
-DEBUG = os.getenv("DEBUG", "False").lower() == "true"
