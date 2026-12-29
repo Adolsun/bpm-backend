@@ -188,6 +188,7 @@ async def get_collections(session: Session = Depends(get_session)):
             "data": data,
         }
     except Exception as e:
+        logger.exception(f"获取所有合集失败: {e}")
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="系统繁忙，请稍后再试",
