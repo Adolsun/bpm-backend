@@ -15,10 +15,29 @@ DATABASE_URL = f"mysql+pymysql://{DB_USER}:{quote_plus(DB_PASSWORD)}@{DB_HOST}:{
 
 # Bilibili API 配置
 BILIBILI_API_BASE = "https://api.bilibili.com"
+BILIBILI_WEB_URL = "https://www.bilibili.com/"
 
-# 请求头配置
+BILIBILI_USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0"
+)
+
+# 获取访客 Cookie 时模拟浏览器打开主页
+BILIBILI_GUEST_HEADERS = {
+    "User-Agent": BILIBILI_USER_AGENT,
+    "Accept": (
+        "text/html,application/xhtml+xml,application/xml;q=0.9,"
+        "image/avif,image/webp,*/*;q=0.8"
+    ),
+    "Accept-Language": "zh-CN,zh;q=0.9",
+}
+
+# 请求头配置（接口需要同源 Referer，且必须携带访客 Cookie）
 BILIBILI_HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0"
+    "User-Agent": BILIBILI_USER_AGENT,
+    "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "zh-CN,zh;q=0.9",
+    "Referer": "https://www.bilibili.com/",
 }
 
 # 应用配置
